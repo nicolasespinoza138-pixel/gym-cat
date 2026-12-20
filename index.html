@@ -8,35 +8,52 @@
     :root {
       --bg: #070b14; --surface: #0f172a; --card: #131d33; --border: #243454;
       --text: #f8fafc; --muted: #94a3b8; --cyan: #22d3ee; --ok: #22c55e; --warn: #f59e0b;
+      --ss-A: #f59e0b; --ss-B: #3b82f6; --ss-C: #a855f7; --ss-D: #22c55e;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 92px; }
-    .app { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 94px; }
+    .app { max-width: 960px; margin: 0 auto; display: grid; gap: 14px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 16px; border-radius: 18px; }
     .brand { font-size: 20px; font-weight: 800; }
     .sub, .muted { color: var(--muted); font-size: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: grid; gap: 12px; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--cyan); font-weight: 700; }
-    button, select, input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+    .pill.ss-A { border-color: var(--ss-A); color: #fcd34d; background: rgba(245,158,11,.15); }
+    .pill.ss-B { border-color: var(--ss-B); color: #93c5fd; background: rgba(59,130,246,.16); }
+    .pill.ss-C { border-color: var(--ss-C); color: #d8b4fe; background: rgba(168,85,247,.16); }
+    .pill.ss-D { border-color: var(--ss-D); color: #86efac; background: rgba(34,197,94,.16); }
+    button, select, input { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
     button { cursor: pointer; font-weight: 700; }
     button.primary { background: var(--cyan); color: #041521; border-color: var(--cyan); }
+    button.active { background: var(--cyan); color: #041521; border-color: var(--cyan); }
     button.ghost-ok { border-color: var(--ok); color: #86efac; }
+    .day-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .progress-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+    .progress-bar { width: 100%; height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width .25s ease; }
+    .ss-group { display: grid; gap: 10px; padding-left: 12px; border-left: 4px solid var(--border); border-radius: 4px; }
+    .ss-group.ss-A { border-left-color: var(--ss-A); }
+    .ss-group.ss-B { border-left-color: var(--ss-B); }
+    .ss-group.ss-C { border-left-color: var(--ss-C); }
+    .ss-group.ss-D { border-left-color: var(--ss-D); }
     .ej-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
-    .peso-big { font-size: 26px; font-weight: 800; color: var(--cyan); }
-    .armado { font-size: 12px; color: #bae6fd; background: rgba(34, 211, 238, .1); border: 1px solid rgba(34, 211, 238, .35); padding: 8px 10px; border-radius: 10px; }
-    .ring-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .ring-text { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
-    .ring-text svg { position: inset: 0; width: 112px; height: 112px; transform: rotate(-90deg); }
-    .ring-val { position: relative; font-size: 20px; font-weight: 800; }
-    .nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; padding: 8px 12px; }
-    .nav button.active { background: var(--cyan); color: #041521; border-color: var(--cyan); }
+    .ej-card.done { opacity: .72; border-color: rgba(34,197,94,.45); }
+    .peso-big { font-size: 23px; font-weight: 800; color: var(--cyan); }
+    .armado { font-size: 12px; color: #bae6fd; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.35); padding: 8px 10px; border-radius: 10px; }
+    .ring-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .ring-text { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+    .ring-text svg { position: absolute; inset: 0; width: 96px; height: 96px; transform: rotate(-90deg); }
+    .ring-val { position: relative; font-size: 18px; font-weight: 800; }
+    .nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; padding: 8px 12px; }
     .hidden { display: none !important; }
-    .modal { position: fixed; inset: 0; background: rgba(2, 6, 23, .9); display: grid; place-items: center; padding: 16px; z-index: 40; }
-    .modal-box { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
+    .modal { position: fixed; inset: 0; background: rgba(2,6,23,.9); display: grid; place-items: center; padding: 16px; z-index: 40; }
+    .modal-box { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    label.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; cursor: pointer; }
+    label.check input { width: 18px; height: 18px; }
   </style>
 </head>
 <body>
@@ -49,10 +66,19 @@
         </div>
         <span class="pill">Sheets Sync</span>
       </div>
-      <label class="sub">PIN de acceso</label>
-      <input id="loginPin" type="password" inputmode="numeric" placeholder="Tu PIN" />
+      <input id="loginPin" type="password" inputmode="numeric" placeholder="Tu PIN (ej. 1234 o 4423)" />
       <button id="btnEntrar" class="primary" onclick="entrarConPin()">Entrar</button>
       <div id="loginStatus" class="muted">Conectado a planilla del club.</div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden" onclick="if(event.target===this)cerrarInfoModal()">
+    <div class="modal-box">
+      <div class="between">
+        <b id="infoTitle">Detalle</b>
+        <button onclick="cerrarInfoModal()">Cerrar</button>
+      </div>
+      <div id="infoBody" style="display:grid; gap:8px;"></div>
     </div>
   </div>
 
@@ -71,7 +97,8 @@
     <section id="tab-hoy" class="card">
       <div class="between">
         <div>
-          <h2 style="margin:0;">Mi sesión de hoy</h2>
+          <div class="sub">PROFE: NICO</div>
+          <h2 id="saludoAtleta" style="margin:2px 0;">¡Hola!</h2>
           <div id="resumenHoy" class="muted"></div>
         </div>
         <div class="ring-wrap">
@@ -87,7 +114,6 @@
               <button onclick="setTimer(60)">60s</button>
               <button onclick="setTimer(90)">90s</button>
               <button onclick="setTimer(120)">120s</button>
-              <button onclick="setTimer(180)">180s</button>
             </div>
             <div class="row">
               <button class="primary" onclick="toggleTimer()">Iniciar / Pausar</button>
@@ -96,7 +122,26 @@
           </div>
         </div>
       </div>
-      <div id="listaEjercicios" style="display:grid; gap:10px;"></div>
+
+      <div class="between">
+        <div id="atletaDayTabs" class="day-tabs"></div>
+        <div class="row">
+          <span class="sub">Variar día:</span>
+          <button id="prof-base" class="active" onclick="setPerfil('base')">Base (100%)</button>
+          <button id="prof-304030" onclick="setPerfil('304030')">30/40/30</button>
+          <button id="prof-descarga" onclick="setPerfil('descarga')">Descarga (80%)</button>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="between">
+          <b id="tituloDiaProgreso">Día 1</b>
+          <span id="textoHechosHoy" class="muted">Hechos hoy: 0 de 0</span>
+        </div>
+        <div class="progress-bar"><div id="barraHechosHoy" class="progress-fill"></div></div>
+      </div>
+
+      <div id="listaEjercicios" style="display:grid; gap:12px;"></div>
     </section>
 
     <section id="tab-calendario" class="card hidden">
@@ -128,15 +173,30 @@
 
     <section id="tab-profe" class="card hidden">
       <div class="between">
-        <h2 style="margin:0;">Modo Profe · Armar rutina</h2>
-        <select id="profeAtletaSel" onchange="renderProfeEditor()"></select>
+        <h2 style="margin:0;">Modo Profe · Rutina semanal</h2>
+        <select id="profeAtletaSel" onchange="profeEditIdx = -1; renderProfeEditor();"></select>
       </div>
+      <div id="profeDayTabs" class="day-tabs"></div>
       <div class="row">
-        <input id="nuevoEjNombre" placeholder="Nombre ejercicio" />
+        <input id="nuevoEjNombre" placeholder="Nombre ejercicio" style="min-width:180px;" />
         <select id="nuevoEjBloque"><option>BASE</option><option>AUX</option><option>ACC</option></select>
-        <input id="nuevoEjKg" type="number" step="0.5" placeholder="Kg base" style="width:110px;" />
-        <input id="nuevoEjReps" type="number" value="6" style="width:80px;" />
-        <button class="primary" onclick="agregarEjercicioProfe()">+ Agregar</button>
+        <select id="nuevoEjDia">
+          <option value="1">Día 1</option><option value="2">Día 2</option><option value="3">Día 3</option><option value="4">Día 4</option><option value="5">Día 5</option>
+        </select>
+        <select id="nuevoEjSS">
+          <option value="">Sin SS</option>
+          <option value="A">SS-A (Ámbar)</option>
+          <option value="B">SS-B (Azul)</option>
+          <option value="C">SS-C (Violeta)</option>
+          <option value="D">SS-D (Verde)</option>
+        </select>
+        <input id="nuevoEjKg" type="number" step="0.5" placeholder="Kg base" style="width:94px;" />
+        <input id="nuevoEjReps" type="number" value="6" placeholder="Reps" style="width:72px;" />
+        <input id="nuevoEjBarra" type="number" value="20" placeholder="Barra" style="width:72px;" />
+        <input id="nuevoEjPausa" type="number" value="90" placeholder="Pausa s" style="width:82px;" />
+        <input id="nuevoEjVideo" placeholder="URL video (opcional)" style="min-width:170px;" />
+        <button id="btnGuardarEjProfe" class="primary" onclick="guardarEjProfe()">+ Agregar</button>
+        <button id="btnCancelarEditProfe" class="hidden" onclick="cancelarEdicionProfe()">Cancelar</button>
       </div>
       <div id="listaProfeEj" style="display:grid; gap:8px;"></div>
     </section>
@@ -151,20 +211,19 @@
   </nav>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxBDlUG7Zz0Hn8xScAaUCbwlBBP-don4F-GK27PqPX3_Es6POgUwhYO70KFtzF4829c/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxJT8IpGcbtrjepJlXQEHmOzSEHV7r8ylp9dhx0JPhowkcxdZD0wfioBtqQuBKAhojo/exec';
     const DISCOS = [25, 20, 15, 10, 5, 2.5, 2, 1.5, 1.25, 1, 0.5];
     const fmt = (n) => String(Math.round(Number(n || 0) * 100) / 100).replace('.', ',');
 
-    let pinActual = '';
-    let sesion = null;
-    let rutinas = [];
-    let logs = [];
-    let atletasProfe = [];
-    let rutinasAllProfe = [];
+    let pinActual = '', sesion = null, rutinas = [], logs = [];
+    let atletasProfe = [], rutinasAllProfe = [];
+    let diaAtleta = 1, diaProfe = 1, perfilDia = 'base', profeEditIdx = -1;
+    let hechosSet = new Set();
     let totalTimer = 90, leftTimer = 90, intervalTimer = null;
 
     function setSyncPill(txt) { document.getElementById('syncPill').textContent = txt; }
-    function abrirModalPin() { document.getElementById('loginPin').value = ''; document.getElementById('loginStatus').textContent = ''; document.getElementById('pinModal').classList.remove('hidden'); }
+    function abrirModalPin() { document.getElementById('loginPin').value = ''; document.getElementById('pinModal').classList.remove('hidden'); }
+    function cerrarInfoModal() { document.getElementById('infoModal').classList.add('hidden'); }
 
     async function apiPost(payload) {
       const res = await fetch(API_URL, {
@@ -173,6 +232,22 @@
         body: JSON.stringify(payload)
       });
       return res.json();
+    }
+
+    function normalizarEj(r) {
+      return {
+        atleta_id: String(r.atleta_id || ''),
+        bloque: r.bloque || 'BASE',
+        nombre: r.nombre || '',
+        kg: Number(r.kg || 0),
+        reps: Number(r.reps || 6),
+        barra: Number(r.barra ?? 20),
+        micro: r.micro === true || String(r.micro).toLowerCase() === 'true',
+        dia: Number(r.dia || 1),
+        superserie: String(r.superserie || '').trim().toUpperCase(),
+        pausa_seg: Number(r.pausa_seg || 90),
+        video_url: String(r.video_url || '').trim()
+      };
     }
 
     async function entrarConPin() {
@@ -190,32 +265,28 @@
         }
         pinActual = pin;
         sesion = data.user;
-        localStorage.setItem('gymcat_cache_' + sesion.id, JSON.stringify(data));
         setSyncPill('Sheets OK');
         document.getElementById('pinModal').classList.add('hidden');
         document.getElementById('sessionInfo').textContent = `${sesion.nombre} · ${sesion.deporte || ''} · ${sesion.etapa || ''}`;
+        document.getElementById('saludoAtleta').textContent = `¡Hola ${sesion.nombre}!`;
         const esProfe = String(sesion.rol).toLowerCase() === 'profe';
         document.getElementById('btn-profe').classList.toggle('hidden', !esProfe);
         if (esProfe) {
           atletasProfe = data.atletas || [];
-          rutinasAllProfe = data.rutinasAll || [];
+          rutinasAllProfe = (data.rutinasAll || []).map(normalizarEj);
           poblarSelectorProfe();
           irTab('profe');
         } else {
-          rutinas = (data.rutinas || []).map(r => ({
-            bloque: r.bloque || 'BASE',
-            nombre: r.nombre || '',
-            kg: Number(r.kg || 0),
-            reps: Number(r.reps || 6),
-            barra: Number(r.barra ?? 20),
-            micro: r.micro === true || String(r.micro).toLowerCase() === 'true'
-          }));
+          rutinas = (data.rutinas || []).map(normalizarEj);
           logs = data.logs || [];
+          hechosSet = new Set();
+          const dias = [...new Set(rutinas.map(r => r.dia || 1))].sort((a, b) => a - b);
+          diaAtleta = dias[0] || 1;
           renderAtleta();
           irTab('hoy');
         }
-      } catch (e) {
-        document.getElementById('loginStatus').textContent = 'Sin conexión con Sheets. Revisá que la Web App esté publicada para Cualquier persona.';
+      } catch {
+        document.getElementById('loginStatus').textContent = 'Sin conexión con Sheets.';
       } finally {
         btn.disabled = false;
       }
@@ -231,6 +302,23 @@
       if (tab === 'profe') renderProfeEditor();
     }
 
+    function setPerfil(p) {
+      perfilDia = p;
+      ['base', '304030', 'descarga'].forEach(id => document.getElementById(`prof-${id}`).classList.toggle('active', id === p));
+      renderAtleta();
+    }
+
+    function pesoPorPerfil(ej) {
+      const base = Number(ej.kg || 0);
+      if (perfilDia === 'descarga') return Math.round(base * 0.8 * 2) / 2;
+      if (perfilDia === '304030') {
+        if (ej.bloque === 'BASE') return Math.round(base * 0.9 * 2) / 2;
+        if (ej.bloque === 'AUX') return Math.round(base * 1.0 * 2) / 2;
+        return Math.round(base * 0.85 * 2) / 2;
+      }
+      return base;
+    }
+
     function armadoPorLado(totalKg, barraKg, micro) {
       if (!barraKg || totalKg <= barraKg) return totalKg ? `${fmt(totalKg)} kg` : 'Sin carga externa';
       let porLado = (totalKg - barraKg) / 2;
@@ -243,30 +331,107 @@
       return txt ? `${txt} kg/lado` : 'Solo barra';
     }
 
+    function agruparPorSuperserie(items) {
+      const grupos = [];
+      items.forEach(item => {
+        const key = item.ej.superserie ? `SS:${item.ej.superserie}` : `SOLO:${item.globalIdx}`;
+        const last = grupos[grupos.length - 1];
+        if (last && last.key === key && item.ej.superserie) {
+          last.items.push(item);
+        } else {
+          grupos.push({ key, ss: item.ej.superserie || '', items: [item] });
+        }
+      });
+      return grupos;
+    }
+
     function renderAtleta() {
-      document.getElementById('resumenHoy').textContent = `Mesociclo ${sesion.meso || '3x1'} · Rutina privada`;
-      document.getElementById('detalleCalendario').textContent = `Categoría ${sesion.etapa || ''} bajo mesociclo ${sesion.meso || '3x1'}.`;
-      document.getElementById('listaEjercicios').innerHTML = rutinas.map((ej, idx) => `
-        <div class="ej-card">
-          <div class="between">
-            <div><span class="pill">${ej.bloque}</span> <b>${ej.nombre}</b></div>
-            <button class="${ej.micro ? 'ghost-ok' : ''}" onclick="toggleMicro(${idx})">
-              ${ej.micro ? 'Micro-ajuste ON' : 'Micro-ajuste (solo si hace falta)'}
-            </button>
-          </div>
-          <div class="between">
-            <div class="row">
-              <button onclick="deltaKg(${idx}, -1)">-</button>
-              <span class="peso-big">${fmt(ej.kg)} kg</span>
-              <button onclick="deltaKg(${idx}, 1)">+</button>
-              <input id="reps-${idx}" type="number" value="${ej.reps}" style="width:72px;" />
-              <input id="nota-${idx}" placeholder="Nota" style="width:170px;" />
+      const dias = [...new Set(rutinas.map(r => r.dia || 1))].sort((a, b) => a - b);
+      document.getElementById('atletaDayTabs').innerHTML = (dias.length ? dias : [1]).map(d =>
+        `<button class="${d === diaAtleta ? 'active' : ''}" onclick="diaAtleta=${d}; renderAtleta();">Día ${d}</button>`
+      ).join('');
+
+      document.getElementById('resumenHoy').textContent = `${sesion.deporte || 'Entrenamiento'} · ${sesion.etapa || ''} · Meso ${sesion.meso || '3x1'}`;
+      document.getElementById('detalleCalendario').textContent = `Categoría ${sesion.etapa || ''} · ${dias.length || 1} día(s) cargados en tu semana.`;
+      document.getElementById('tituloDiaProgreso').textContent = `Día ${diaAtleta}`;
+
+      const delDia = rutinas.map((ej, globalIdx) => ({ ej, globalIdx })).filter(x => (x.ej.dia || 1) === diaAtleta);
+      const hechosDia = delDia.filter(x => hechosSet.has(`${diaAtleta}:${x.globalIdx}`)).length;
+      document.getElementById('textoHechosHoy').textContent = `Hechos hoy: ${hechosDia} de ${delDia.length}`;
+      document.getElementById('barraHechosHoy').style.width = `${delDia.length ? Math.round((hechosDia / delDia.length) * 100) : 0}%`;
+
+      if (!delDia.length) {
+        document.getElementById('listaEjercicios').innerHTML = `<div class="muted">No hay ejercicios cargados para el Día ${diaAtleta}.</div>`;
+        return;
+      }
+
+      const grupos = agruparPorSuperserie(delDia);
+      document.getElementById('listaEjercicios').innerHTML = grupos.map(g => {
+        const cards = g.items.map(({ ej, globalIdx }) => {
+          const kgMostrar = pesoPorPerfil(ej);
+          const done = hechosSet.has(`${diaAtleta}:${globalIdx}`);
+          const ssClass = ej.superserie ? `ss-${ej.superserie}` : '';
+          return `
+            <div class="ej-card ${done ? 'done' : ''}">
+              <div class="between">
+                <div class="row">
+                  ${ej.superserie ? `<span class="pill ${ssClass}">⚡ SS-${ej.superserie}</span>` : `<span class="pill">${ej.bloque}</span>`}
+                  <b>${ej.nombre}</b>
+                  <span class="muted">${ej.reps} reps · Pausa ${ej.pausa_seg} s</span>
+                </div>
+                <button class="${ej.micro ? 'ghost-ok' : ''}" onclick="toggleMicro(${globalIdx})">${ej.micro ? 'Micro ON' : 'Micro-ajuste'}</button>
+              </div>
+              <div class="between">
+                <label class="check">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleHecho(${globalIdx}, this.checked)" />
+                  Hecho
+                </label>
+                <div class="row">
+                  <button onclick="deltaKg(${globalIdx}, -1)">-</button>
+                  <span class="peso-big">${fmt(kgMostrar)} kg</span>
+                  <button onclick="deltaKg(${globalIdx}, 1)">+</button>
+                  <input id="reps-${globalIdx}" type="number" value="${ej.reps}" style="width:72px;" />
+                  <input id="nota-${globalIdx}" placeholder="Nota" style="width:140px;" />
+                  <button class="primary" onclick="guardarSerie(${globalIdx}, ${kgMostrar})">Guardar</button>
+                </div>
+              </div>
+              <div class="between">
+                <div class="armado">${armadoPorLado(kgMostrar, ej.barra, ej.micro)}</div>
+                <div class="row">
+                  <button onclick="verEvolucion(${globalIdx})">📈 Mi evolución</button>
+                  <button onclick="verComoSeHace(${globalIdx})">▶ Cómo se hace</button>
+                </div>
+              </div>
             </div>
-            <button class="primary" onclick="guardarSerie(${idx})">Guardar</button>
-          </div>
-          <div class="armado">${armadoPorLado(ej.kg, ej.barra, ej.micro)}</div>
-        </div>
-      `).join('');
+          `;
+        }).join('');
+        return g.ss ? `<div class="ss-group ss-${g.ss}">${cards}</div>` : cards;
+      }).join('');
+    }
+
+    function toggleHecho(globalIdx, checked) {
+      const k = `${diaAtleta}:${globalIdx}`;
+      if (checked) hechosSet.add(k); else hechosSet.delete(k);
+      renderAtleta();
+    }
+
+    function verComoSeHace(globalIdx) {
+      const ej = rutinas[globalIdx];
+      document.getElementById('infoTitle').textContent = `Cómo se hace · ${ej.nombre}`;
+      document.getElementById('infoBody').innerHTML = ej.video_url
+        ? `<a href="${ej.video_url}" target="_blank" rel="noopener" class="pill">Abrir video de referencia</a>`
+        : `<div class="muted">Todavía no hay video cargado para este ejercicio.</div>`;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function verEvolucion(globalIdx) {
+      const ej = rutinas[globalIdx];
+      const rows = logs.filter(l => String(l.ejercicio).toLowerCase() === String(ej.nombre).toLowerCase());
+      document.getElementById('infoTitle').textContent = `Mi evolución · ${ej.nombre}`;
+      document.getElementById('infoBody').innerHTML = rows.length
+        ? rows.slice(0, 10).map(r => `<div class="ej-card">${fmt(r.kg)} kg × ${r.reps} · <span class="muted">${r.nota || r.modo || ''}</span></div>`).join('')
+        : `<div class="muted">Necesitás registros guardados para ver tu evolución.</div>`;
+      document.getElementById('infoModal').classList.remove('hidden');
     }
 
     function deltaKg(idx, dir) {
@@ -277,18 +442,20 @@
     }
     function toggleMicro(idx) { rutinas[idx].micro = !rutinas[idx].micro; renderAtleta(); }
 
-    async function guardarSerie(idx) {
+    async function guardarSerie(idx, kgUsado) {
       const ej = rutinas[idx];
       const reps = Number(document.getElementById(`reps-${idx}`).value || ej.reps);
       const nota = document.getElementById(`nota-${idx}`).value || '';
       const entry = {
         hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        ejercicio: ej.nombre, kg: ej.kg, reps,
+        ejercicio: ej.nombre, kg: kgUsado, reps,
         modo: ej.micro ? 'Micro (fracc.)' : 'Estándar', nota
       };
       logs.unshift(entry);
-      renderHistorial();
-      setTimer(90); toggleTimer();
+      hechosSet.add(`${diaAtleta}:${idx}`);
+      renderAtleta();
+      setTimer(ej.pausa_seg || 90);
+      toggleTimer();
       try {
         setSyncPill('Guardando...');
         await apiPost({ action: 'saveLog', pin: pinActual, log: entry });
@@ -320,44 +487,92 @@
       const sel = document.getElementById('profeAtletaSel');
       sel.innerHTML = atletasProfe.map(a => `<option value="${a.id}">${a.nombre} (${a.deporte || ''} · ${a.etapa || ''})</option>`).join('');
     }
+
     function renderProfeEditor() {
       const targetId = document.getElementById('profeAtletaSel').value;
-      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
-      document.getElementById('listaProfeEj').innerHTML = items.map((ej, i) => `
+      document.getElementById('profeDayTabs').innerHTML = [1, 2, 3, 4, 5].map(d =>
+        `<button class="${d === diaProfe ? 'active' : ''}" onclick="diaProfe=${d}; document.getElementById('nuevoEjDia').value='${d}'; renderProfeEditor();">Día ${d}</button>`
+      ).join('');
+
+      const items = rutinasAllProfe
+        .map((ej, realIdx) => ({ ej, realIdx }))
+        .filter(x => String(x.ej.atleta_id) === String(targetId) && (x.ej.dia || 1) === diaProfe);
+
+      document.getElementById('listaProfeEj').innerHTML = items.length ? items.map(({ ej, realIdx }) => `
         <div class="ej-card between">
-          <div><span class="pill">${ej.bloque}</span> <b>${ej.nombre}</b> · ${fmt(ej.kg)} kg × ${ej.reps}</div>
-          <button onclick="borrarEjProfe('${targetId}', ${i})">Quitar</button>
+          <div class="row">
+            ${ej.superserie ? `<span class="pill ss-${ej.superserie}">⚡ SS-${ej.superserie}</span>` : `<span class="pill">${ej.bloque}</span>`}
+            <b>${ej.nombre}</b> · ${fmt(ej.kg)} kg × ${ej.reps} · Pausa ${ej.pausa_seg}s
+          </div>
+          <div class="row">
+            <button onclick="cargarEdicionProfe(${realIdx})">Editar</button>
+            <button onclick="borrarEjProfe('${targetId}', ${realIdx})">Quitar</button>
+          </div>
         </div>
-      `).join('');
+      `).join('') : `<div class="muted">Sin ejercicios en Día ${diaProfe}.</div>`;
     }
-    async function agregarEjercicioProfe() {
+
+    function cargarEdicionProfe(realIdx) {
+      const ej = rutinasAllProfe[realIdx];
+      if (!ej) return;
+      profeEditIdx = realIdx;
+      document.getElementById('nuevoEjNombre').value = ej.nombre;
+      document.getElementById('nuevoEjBloque').value = ej.bloque;
+      document.getElementById('nuevoEjDia').value = String(ej.dia || 1);
+      document.getElementById('nuevoEjSS').value = ej.superserie || '';
+      document.getElementById('nuevoEjKg').value = ej.kg;
+      document.getElementById('nuevoEjReps').value = ej.reps;
+      document.getElementById('nuevoEjBarra').value = ej.barra;
+      document.getElementById('nuevoEjPausa').value = ej.pausa_seg || 90;
+      document.getElementById('nuevoEjVideo').value = ej.video_url || '';
+      document.getElementById('btnGuardarEjProfe').textContent = 'Guardar cambios';
+      document.getElementById('btnCancelarEditProfe').classList.remove('hidden');
+    }
+
+    function cancelarEdicionProfe() {
+      profeEditIdx = -1;
+      document.getElementById('nuevoEjNombre').value = '';
+      document.getElementById('nuevoEjVideo').value = '';
+      document.getElementById('btnGuardarEjProfe').textContent = '+ Agregar';
+      document.getElementById('btnCancelarEditProfe').classList.add('hidden');
+    }
+
+    async function guardarEjProfe() {
       const targetId = document.getElementById('profeAtletaSel').value;
       const nombre = document.getElementById('nuevoEjNombre').value.trim();
       if (!targetId || !nombre) return;
-      rutinasAllProfe.push({
+      const obj = {
         atleta_id: targetId,
         bloque: document.getElementById('nuevoEjBloque').value,
         nombre,
         kg: Number(document.getElementById('nuevoEjKg').value || 0),
         reps: Number(document.getElementById('nuevoEjReps').value || 6),
-        barra: 20, micro: false
-      });
-      document.getElementById('nuevoEjNombre').value = '';
-      await sincronizarRutinaProfe(targetId);
-    }
-    async function borrarEjProfe(targetId, idxLocal) {
-      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
-      const targetItem = items[idxLocal];
-      const realIdx = rutinasAllProfe.indexOf(targetItem);
-      if (realIdx > -1) rutinasAllProfe.splice(realIdx, 1);
-      await sincronizarRutinaProfe(targetId);
-    }
-    async function sincronizarRutinaProfe(targetId) {
+        barra: Number(document.getElementById('nuevoEjBarra').value || 20),
+        micro: profeEditIdx > -1 ? rutinasAllProfe[profeEditIdx].micro : false,
+        dia: Number(document.getElementById('nuevoEjDia').value || 1),
+        superserie: document.getElementById('nuevoEjSS').value,
+        pausa_seg: Number(document.getElementById('nuevoEjPausa').value || 90),
+        video_url: document.getElementById('nuevoEjVideo').value.trim()
+      };
+      if (profeEditIdx > -1) rutinasAllProfe[profeEditIdx] = obj;
+      else rutinasAllProfe.push(obj);
+      diaProfe = obj.dia;
+      cancelarEdicionProfe();
       renderProfeEditor();
-      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
       try {
         setSyncPill('Guardando...');
-        await apiPost({ action: 'saveRoutine', pin: pinActual, targetId, rutinas: items });
+        await apiPost({ action: 'saveRoutine', pin: pinActual, targetId, rutinas: rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId)) });
+        setSyncPill('Sheets OK');
+      } catch { setSyncPill('Offline'); }
+    }
+
+    async function borrarEjProfe(targetId, realIdx) {
+      if (realIdx > -1) rutinasAllProfe.splice(realIdx, 1);
+      if (profeEditIdx === realIdx) cancelarEdicionProfe();
+      renderProfeEditor();
+      try {
+        setSyncPill('Guardando...');
+        await apiPost({ action: 'saveRoutine', pin: pinActual, targetId, rutinas: rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId)) });
         setSyncPill('Sheets OK');
       } catch { setSyncPill('Offline'); }
     }
