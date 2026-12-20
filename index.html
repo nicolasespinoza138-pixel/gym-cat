@@ -6,22 +6,15 @@
   <title>Gym CAT Pro</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --card: #131d33;
-      --border: #243454;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --ok: #22c55e;
-      --warn: #f59e0b;
+      --bg: #070b14; --surface: #0f172a; --card: #131d33; --border: #243454;
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #22d3ee; --ok: #22c55e; --warn: #f59e0b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 92px; }
     .app { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 16px; border-radius: 18px; }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: .3px; }
-    .sub { color: var(--muted); font-size: 12px; }
+    .brand { font-size: 20px; font-weight: 800; }
+    .sub, .muted { color: var(--muted); font-size: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: grid; gap: 12px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -30,7 +23,6 @@
     button { cursor: pointer; font-weight: 700; }
     button.primary { background: var(--cyan); color: #041521; border-color: var(--cyan); }
     button.ghost-ok { border-color: var(--ok); color: #86efac; }
-    button.ghost-warn { border-color: var(--warn); color: #fde68a; }
     .ej-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
     .peso-big { font-size: 26px; font-weight: 800; color: var(--cyan); }
     .armado { font-size: 12px; color: #bae6fd; background: rgba(34, 211, 238, .1); border: 1px solid rgba(34, 211, 238, .35); padding: 8px 10px; border-radius: 10px; }
@@ -38,14 +30,13 @@
     .ring-text { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
     .ring-text svg { position: inset: 0; width: 112px; height: 112px; transform: rotate(-90deg); }
     .ring-val { position: relative; font-size: 20px; font-weight: 800; }
-    .nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 12px; }
+    .nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; padding: 8px 12px; }
     .nav button.active { background: var(--cyan); color: #041521; border-color: var(--cyan); }
     .hidden { display: none !important; }
-    .modal { position: fixed; inset: 0; background: rgba(2, 6, 23, .85); display: grid; place-items: center; padding: 16px; z-index: 40; }
-    .modal-box { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
+    .modal { position: fixed; inset: 0; background: rgba(2, 6, 23, .9); display: grid; place-items: center; padding: 16px; z-index: 40; }
+    .modal-box { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    .muted { color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
@@ -54,21 +45,14 @@
       <div class="between">
         <div>
           <div class="brand">Gym CAT Pro</div>
-          <div class="sub">Acceso por PIN · Demo: 1234</div>
+          <div class="sub">Ingresá tu PIN personal</div>
         </div>
-        <span class="pill">Club</span>
+        <span class="pill">Sheets Sync</span>
       </div>
-      <label class="sub">Atleta</label>
-      <select id="loginAtleta">
-        <option value="lucas">Lucas · Primera Básquet (18+)</option>
-        <option value="mateo">Mateo · Juveniles (15–17)</option>
-        <option value="thiago">Thiago · Formativas (11–14)</option>
-        <option value="camila">Camila · Primera Hockey (18+)</option>
-      </select>
-      <label class="sub">PIN</label>
-      <input id="loginPin" type="password" inputmode="numeric" placeholder="Ingresá tu PIN (1234)" value="1234" />
-      <button class="primary" onclick="entrarConPin()">Entrar al gimnasio</button>
-      <div class="muted">Tip: en tu celu, abrí el enlace en Chrome/Safari y tocá <b>Agregar a la pantalla de inicio</b>.</div>
+      <label class="sub">PIN de acceso</label>
+      <input id="loginPin" type="password" inputmode="numeric" placeholder="Tu PIN" />
+      <button id="btnEntrar" class="primary" onclick="entrarConPin()">Entrar</button>
+      <div id="loginStatus" class="muted">Conectado a planilla del club.</div>
     </div>
   </div>
 
@@ -79,16 +63,15 @@
         <div id="sessionInfo" class="sub">Sin sesión activa</div>
       </div>
       <div class="row">
-        <span id="ajusteBadge" class="pill hidden">Ajuste partido activo</span>
-        <button onclick="abrirModalPin()">Cambiar PIN</button>
+        <span id="syncPill" class="pill">Online</span>
+        <button onclick="abrirModalPin()">Salir / PIN</button>
       </div>
     </div>
 
-    <!-- HOY -->
     <section id="tab-hoy" class="card">
       <div class="between">
         <div>
-          <h2 style="margin:0;">Sesión de hoy</h2>
+          <h2 style="margin:0;">Mi sesión de hoy</h2>
           <div id="resumenHoy" class="muted"></div>
         </div>
         <div class="ring-wrap">
@@ -116,57 +99,46 @@
       <div id="listaEjercicios" style="display:grid; gap:10px;"></div>
     </section>
 
-    <!-- CALENDARIO -->
     <section id="tab-calendario" class="card hidden">
-      <div class="between">
-        <h2 style="margin:0;">Mesociclo &amp; Partidos</h2>
-        <button class="ghost-warn" onclick="reprogramarPartido()">+ Reprogramar partido</button>
-      </div>
-      <div class="row">
-        <label class="sub">Mesociclo:
-          <select id="mesoSelect" onchange="renderTodo()">
-            <option value="2x1">2×1 (35/45/20)</option>
-            <option value="3x1" selected>3×1 (22/28/34/16)</option>
-            <option value="4x1">4×1 (17/20/23/26/14)</option>
-            <option value="5x1">5×1 (14/15/17/20/22/12)</option>
-          </select>
-        </label>
-        <label class="sub">Variante T4:
-          <select id="varSelect" onchange="renderTodo()">
-            <option value="VAR_4">Var. 4 (30/40/30)</option>
-            <option value="VAR_5" selected>Var. 5 (35/45/20)</option>
-            <option value="VAR_6">Var. 6 (35/30/35)</option>
-          </select>
-        </label>
-      </div>
+      <h2 style="margin:0;">Mi mesociclo</h2>
       <div id="detalleCalendario" class="muted"></div>
     </section>
 
-    <!-- FATIGA -->
     <section id="tab-fatiga" class="card hidden">
       <h2 style="margin:0;">Check-in de fatiga</h2>
       <div class="row">
         <label class="sub">Sueño (1–5): <input id="fSueno" type="number" min="1" max="5" value="4" style="width:74px;" /></label>
         <label class="sub">Dolor (1–5): <input id="fDolor" type="number" min="1" max="5" value="2" style="width:74px;" /></label>
         <label class="sub">sRPE (1–10): <input id="fSrpe" type="number" min="1" max="10" value="6" style="width:74px;" /></label>
-        <label class="sub">Ciclo (opc.): <input id="fCiclo" placeholder="Ej. Folicular / Lútea" style="width:160px;" /></label>
-        <button class="primary" onclick="guardarFatiga()">Registrar fatiga</button>
+        <button class="primary" onclick="guardarFatiga()">Registrar</button>
       </div>
       <div id="alertaFatiga" class="muted"></div>
     </section>
 
-    <!-- PROGRESO -->
     <section id="tab-progreso" class="card hidden">
       <div class="between">
-        <h2 style="margin:0;">Historial &amp; "Lo que sí sirve"</h2>
+        <h2 style="margin:0;">Mi historial</h2>
         <span id="kpiSeries" class="pill">0 series</span>
       </div>
       <table>
-        <thead>
-          <tr><th>Hora</th><th>Atleta</th><th>Ejercicio</th><th>Kg × Reps</th><th>Modo</th><th>Nota</th></tr>
-        </thead>
+        <thead><tr><th>Hora</th><th>Ejercicio</th><th>Kg × Reps</th><th>Modo</th><th>Nota</th></tr></thead>
         <tbody id="tablaHistorial"></tbody>
       </table>
+    </section>
+
+    <section id="tab-profe" class="card hidden">
+      <div class="between">
+        <h2 style="margin:0;">Modo Profe · Armar rutina</h2>
+        <select id="profeAtletaSel" onchange="renderProfeEditor()"></select>
+      </div>
+      <div class="row">
+        <input id="nuevoEjNombre" placeholder="Nombre ejercicio" />
+        <select id="nuevoEjBloque"><option>BASE</option><option>AUX</option><option>ACC</option></select>
+        <input id="nuevoEjKg" type="number" step="0.5" placeholder="Kg base" style="width:110px;" />
+        <input id="nuevoEjReps" type="number" value="6" style="width:80px;" />
+        <button class="primary" onclick="agregarEjercicioProfe()">+ Agregar</button>
+      </div>
+      <div id="listaProfeEj" style="display:grid; gap:8px;"></div>
     </section>
   </div>
 
@@ -175,182 +147,229 @@
     <button id="btn-calendario" onclick="irTab('calendario')">Calendario</button>
     <button id="btn-fatiga" onclick="irTab('fatiga')">Fatiga</button>
     <button id="btn-progreso" onclick="irTab('progreso')">Progreso</button>
+    <button id="btn-profe" class="hidden" onclick="irTab('profe')">Profe</button>
   </nav>
 
   <script>
-    const ATLETAS = {
-      lucas:  { nombre: 'Lucas', deporte: 'Básquet', etapa: 'primera', rm: 135, ciclo: false },
-      mateo:  { nombre: 'Mateo', deporte: 'Básquet', etapa: 'juvenil', rm: 95, ciclo: false },
-      thiago: { nombre: 'Thiago', deporte: 'Básquet', etapa: 'formativas', rm: null, ciclo: false },
-      camila: { nombre: 'Camila', deporte: 'Hockey', etapa: 'primera', rm: 82, ciclo: true }
-    };
-    const DISCOS_GRANDES = [25, 20, 15, 10, 5];
-    const DISCOS_FRACC = [2.5, 2, 1.5, 1.25, 1, 0.5];
-    const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxJT8IpGcbtrjepJlXQEHmOzSEHV7r8ylp9dhx0JPhowkcxdZD0wfioBtqQuBKAhojo/exec';
+    const DISCOS = [25, 20, 15, 10, 5, 2.5, 2, 1.5, 1.25, 1, 0.5];
+    const fmt = (n) => String(Math.round(Number(n || 0) * 100) / 100).replace('.', ',');
 
+    let pinActual = '';
     let sesion = null;
-    let ajustePartido = false;
-    let microActivo = { base: false, aux: false };
-    let pesosActuales = { base: 107.5, aux: 60 };
-    let logs = JSON.parse(localStorage.getItem('gymcat_pro_logs') || '[]');
+    let rutinas = [];
+    let logs = [];
+    let atletasProfe = [];
+    let rutinasAllProfe = [];
     let totalTimer = 90, leftTimer = 90, intervalTimer = null;
 
-    function abrirModalPin() { document.getElementById('pinModal').classList.remove('hidden'); }
-    function entrarConPin() {
+    function setSyncPill(txt) { document.getElementById('syncPill').textContent = txt; }
+    function abrirModalPin() { document.getElementById('loginPin').value = ''; document.getElementById('loginStatus').textContent = ''; document.getElementById('pinModal').classList.remove('hidden'); }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function entrarConPin() {
       const pin = document.getElementById('loginPin').value.trim();
-      if (pin !== '1234') return alert('PIN incorrecto (demo: 1234)');
-      sesion = ATLETAS[document.getElementById('loginAtleta').value];
-      document.getElementById('pinModal').classList.add('hidden');
-      document.getElementById('sessionInfo').textContent = `${sesion.nombre} · ${sesion.deporte} · ${sesion.etapa.toUpperCase()}`;
-      ajustePartido = false;
-      microActivo = { base: false, aux: false };
-      renderTodo();
+      if (!pin) return;
+      const btn = document.getElementById('btnEntrar');
+      btn.disabled = true;
+      document.getElementById('loginStatus').textContent = 'Validando PIN...';
+      try {
+        const data = await apiPost({ action: 'login', pin });
+        if (!data.ok) {
+          document.getElementById('loginStatus').textContent = data.error || 'PIN inválido.';
+          btn.disabled = false;
+          return;
+        }
+        pinActual = pin;
+        sesion = data.user;
+        localStorage.setItem('gymcat_cache_' + sesion.id, JSON.stringify(data));
+        setSyncPill('Sheets OK');
+        document.getElementById('pinModal').classList.add('hidden');
+        document.getElementById('sessionInfo').textContent = `${sesion.nombre} · ${sesion.deporte || ''} · ${sesion.etapa || ''}`;
+        const esProfe = String(sesion.rol).toLowerCase() === 'profe';
+        document.getElementById('btn-profe').classList.toggle('hidden', !esProfe);
+        if (esProfe) {
+          atletasProfe = data.atletas || [];
+          rutinasAllProfe = data.rutinasAll || [];
+          poblarSelectorProfe();
+          irTab('profe');
+        } else {
+          rutinas = (data.rutinas || []).map(r => ({
+            bloque: r.bloque || 'BASE',
+            nombre: r.nombre || '',
+            kg: Number(r.kg || 0),
+            reps: Number(r.reps || 6),
+            barra: Number(r.barra ?? 20),
+            micro: r.micro === true || String(r.micro).toLowerCase() === 'true'
+          }));
+          logs = data.logs || [];
+          renderAtleta();
+          irTab('hoy');
+        }
+      } catch (e) {
+        document.getElementById('loginStatus').textContent = 'Sin conexión con Sheets. Revisá que la Web App esté publicada para Cualquier persona.';
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function irTab(tab) {
-      ['hoy', 'calendario', 'fatiga', 'progreso'].forEach(t => {
+      ['hoy', 'calendario', 'fatiga', 'progreso', 'profe'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`btn-${t}`).classList.toggle('active', t === tab);
+        const btn = document.getElementById(`btn-${t}`);
+        if (btn) btn.classList.toggle('active', t === tab);
       });
       if (tab === 'progreso') renderHistorial();
+      if (tab === 'profe') renderProfeEditor();
     }
 
-    function redondeoEstandar(kg, esBarra = true) {
-      const paso = esBarra ? 5 : 2.5;
-      return Math.round(kg / paso) * paso;
-    }
-
-    function armadoPorLado(totalKg, barraKg, incluirFracc) {
-      let porLado = Math.max(0, (totalKg - barraKg) / 2);
-      const cat = incluirFracc ? [...DISCOS_GRANDES, ...DISCOS_FRACC] : [...DISCOS_GRANDES, 2.5];
+    function armadoPorLado(totalKg, barraKg, micro) {
+      if (!barraKg || totalKg <= barraKg) return totalKg ? `${fmt(totalKg)} kg` : 'Sin carga externa';
+      let porLado = (totalKg - barraKg) / 2;
+      const cat = micro ? DISCOS : [25, 20, 15, 10, 5, 2.5];
       const usados = [];
-      for (const d of cat) {
-        while (porLado + 1e-6 >= d) { usados.push(d); porLado -= d; }
-      }
+      for (const d of cat) while (porLado + 1e-6 >= d) { usados.push(d); porLado -= d; }
       const map = new Map();
       usados.forEach(d => map.set(d, (map.get(d) || 0) + 1));
-      const texto = Array.from(map.entries()).map(([d, c]) => c > 1 ? `${c}×${fmt(d)}` : fmt(d)).join(' + ');
-      return texto ? `${texto} kg/lado` : 'Solo barra';
+      const txt = Array.from(map.entries()).map(([d, c]) => c > 1 ? `${c}×${fmt(d)}` : fmt(d)).join(' + ');
+      return txt ? `${txt} kg/lado` : 'Solo barra';
     }
 
-    function cambiarPeso(clave, delta, esBarra = true) {
-      const usaMicro = microActivo[clave];
-      const paso = usaMicro ? 1 : (esBarra ? 5 : 2.5);
-      const next = Math.max(0, pesosActuales[clave] + delta * paso);
-      pesosActuales[clave] = usaMicro ? Math.round(next * 2) / 2 : redondeoEstandar(next, esBarra);
-      renderEjercicios();
-    }
-
-    function toggleMicro(clave) {
-      microActivo[clave] = !microActivo[clave];
-      renderEjercicios();
-    }
-
-    function reprogramarPartido() {
-      ajustePartido = true;
-      document.getElementById('ajusteBadge').classList.remove('hidden');
-      renderTodo();
-      irTab('hoy');
-    }
-
-    function renderTodo() {
-      if (!sesion) return;
-      const factor = ajustePartido ? (sesion.etapa === 'primera' ? 0.65 : sesion.etapa === 'juvenil' ? 0.70 : 0.75) : 1;
-      if (sesion.rm) {
-        pesosActuales.base = redondeoEstandar(sesion.rm * 0.825 * factor, true);
-        pesosActuales.aux = redondeoEstandar(sesion.rm * 0.55 * factor, true);
-      } else {
-        pesosActuales.base = 16;
-        pesosActuales.aux = 12;
-      }
-      const meso = document.getElementById('mesoSelect').value;
-      const vari = document.getElementById('varSelect').value;
-      document.getElementById('resumenHoy').textContent =
-        `Mesociclo ${meso} · ${vari} · Factor volumen ${Math.round(factor * 100)}%` +
-        (ajustePartido ? ' · Zona E piso / MAX bloqueado' : '');
-      document.getElementById('detalleCalendario').textContent =
-        `Plan activo para ${sesion.deporte} (${sesion.etapa}) bajo ${meso} y ${vari}. ` +
-        (ajustePartido ? 'Propuesta pendiente de validación PF: bajar volumen y evitar máximos.' : 'Sin reprogramaciones pendientes.');
-      renderEjercicios();
-    }
-
-    function renderEjercicios() {
-      const items = [
-        { clave: 'base', bloque: 'BASE', nombre: sesion.rm ? 'Sentadilla Adelante (Gorosito)' : 'Sentadilla goblet / técnica', pauta: sesion.rm ? 'Zona E (80–87,5%)' : 'C.E. · Sin 1RM', barra: 20, repsDef: sesion.rm ? 4 : 8 },
-        { clave: 'aux', bloque: 'AUX', nombre: 'Remo / Empuje principal', pauta: ajustePartido ? 'C.E. (RIR ≥ 2)' : 'C.E. (RIR 1–2)', barra: 20, repsDef: 8 }
-      ];
-      document.getElementById('listaEjercicios').innerHTML = items.map(it => {
-        const micro = microActivo[it.clave];
-        const kg = pesosActuales[it.clave];
-        const desc = it.clave === 'base' && !sesion.rm ? 'Carga técnica / control motor' : armadoPorLado(kg, it.barra, micro);
-        return `
-          <div class="ej-card">
-            <div class="between">
-              <div><span class="pill">${it.bloque}</span> <b>${it.nombre}</b> <span class="muted">· ${it.pauta}</span></div>
-              <button class="${micro ? 'ghost-ok' : ''}" onclick="toggleMicro('${it.clave}')">
-                ${micro ? 'Micro-ajuste ON (fraccionados)' : 'Micro-ajuste (solo si hace falta)'}
-              </button>
+    function renderAtleta() {
+      document.getElementById('resumenHoy').textContent = `Mesociclo ${sesion.meso || '3x1'} · Rutina privada`;
+      document.getElementById('detalleCalendario').textContent = `Categoría ${sesion.etapa || ''} bajo mesociclo ${sesion.meso || '3x1'}.`;
+      document.getElementById('listaEjercicios').innerHTML = rutinas.map((ej, idx) => `
+        <div class="ej-card">
+          <div class="between">
+            <div><span class="pill">${ej.bloque}</span> <b>${ej.nombre}</b></div>
+            <button class="${ej.micro ? 'ghost-ok' : ''}" onclick="toggleMicro(${idx})">
+              ${ej.micro ? 'Micro-ajuste ON' : 'Micro-ajuste (solo si hace falta)'}
+            </button>
+          </div>
+          <div class="between">
+            <div class="row">
+              <button onclick="deltaKg(${idx}, -1)">-</button>
+              <span class="peso-big">${fmt(ej.kg)} kg</span>
+              <button onclick="deltaKg(${idx}, 1)">+</button>
+              <input id="reps-${idx}" type="number" value="${ej.reps}" style="width:72px;" />
+              <input id="nota-${idx}" placeholder="Nota" style="width:170px;" />
             </div>
-            <div class="between">
-              <div class="row">
-                <button onclick="cambiarPeso('${it.clave}', -1, true)">-</button>
-                <span class="peso-big">${fmt(kg)} kg</span>
-                <button onclick="cambiarPeso('${it.clave}', 1, true)">+</button>
-                <input id="reps-${it.clave}" type="number" value="${it.repsDef}" style="width:72px;" />
-                <input id="nota-${it.clave}" placeholder="Nota (lo que sí sirve)" style="width:200px;" />
-              </div>
-              <button class="primary" onclick="guardarSerie('${it.clave}', '${it.nombre}')">Guardar serie</button>
-            </div>
-            <div class="armado">${desc}</div>
-          </div>`;
-      }).join('');
+            <button class="primary" onclick="guardarSerie(${idx})">Guardar</button>
+          </div>
+          <div class="armado">${armadoPorLado(ej.kg, ej.barra, ej.micro)}</div>
+        </div>
+      `).join('');
     }
 
-    function guardarSerie(clave, nombre) {
-      const reps = Number(document.getElementById(`reps-${clave}`).value || 0);
-      const nota = document.getElementById(`nota-${clave}`).value || '';
-      const micro = microActivo[clave];
-      logs.unshift({
+    function deltaKg(idx, dir) {
+      const ej = rutinas[idx];
+      const paso = ej.micro ? 1 : 2.5;
+      ej.kg = Math.max(0, Math.round((ej.kg + dir * paso) * 2) / 2);
+      renderAtleta();
+    }
+    function toggleMicro(idx) { rutinas[idx].micro = !rutinas[idx].micro; renderAtleta(); }
+
+    async function guardarSerie(idx) {
+      const ej = rutinas[idx];
+      const reps = Number(document.getElementById(`reps-${idx}`).value || ej.reps);
+      const nota = document.getElementById(`nota-${idx}`).value || '';
+      const entry = {
         hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        atleta: sesion.nombre,
-        ejercicio: nombre,
-        peso: pesosActuales[clave],
-        reps,
-        modo: micro ? 'Micro +1kg (fracc.)' : 'Estándar',
-        nota
-      });
-      localStorage.setItem('gymcat_pro_logs', JSON.stringify(logs));
+        ejercicio: ej.nombre, kg: ej.kg, reps,
+        modo: ej.micro ? 'Micro (fracc.)' : 'Estándar', nota
+      };
+      logs.unshift(entry);
       renderHistorial();
-      setTimer(90);
-      toggleTimer();
-    }
-
-    function guardarFatiga() {
-      const s = Number(document.getElementById('fSueno').value);
-      const d = Number(document.getElementById('fDolor').value);
-      const r = Number(document.getElementById('fSrpe').value);
-      const alerta = (r >= 8 || d >= 4 || s <= 2)
-        ? 'Alerta de fatiga: sugerencia de bajar volumen y priorizar técnica.'
-        : 'Estado dentro de rango normal para entrenar.';
-      document.getElementById('alertaFatiga').textContent = alerta;
+      setTimer(90); toggleTimer();
+      try {
+        setSyncPill('Guardando...');
+        await apiPost({ action: 'saveLog', pin: pinActual, log: entry });
+        setSyncPill('Sheets OK');
+      } catch { setSyncPill('Offline'); }
     }
 
     function renderHistorial() {
       document.getElementById('kpiSeries').textContent = `${logs.length} series`;
-      document.getElementById('tablaHistorial').innerHTML = logs.map(l =>
-        `<tr><td>${l.hora}</td><td>${l.atleta}</td><td>${l.ejercicio}</td><td>${fmt(l.peso)} × ${l.reps}</td><td>${l.modo}</td><td>${l.nota}</td></tr>`
+      document.getElementById('tablaHistorial').innerHTML = logs.map(r =>
+        `<tr><td>${r.hora || r.fecha_hora || ''}</td><td>${r.ejercicio}</td><td>${fmt(r.kg)} × ${r.reps}</td><td>${r.modo}</td><td>${r.nota || ''}</td></tr>`
       ).join('');
+    }
+
+    async function guardarFatiga() {
+      const s = Number(document.getElementById('fSueno').value);
+      const d = Number(document.getElementById('fDolor').value);
+      const r = Number(document.getElementById('fSrpe').value);
+      const alerta = (r >= 8 || d >= 4 || s <= 2) ? 'Alerta: bajar volumen hoy.' : 'OK para entrenar.';
+      document.getElementById('alertaFatiga').textContent = alerta;
+      try {
+        setSyncPill('Guardando...');
+        await apiPost({ action: 'saveFatiga', pin: pinActual, fatiga: { sueno: s, dolor: d, srpe: r, alerta } });
+        setSyncPill('Sheets OK');
+      } catch { setSyncPill('Offline'); }
+    }
+
+    function poblarSelectorProfe() {
+      const sel = document.getElementById('profeAtletaSel');
+      sel.innerHTML = atletasProfe.map(a => `<option value="${a.id}">${a.nombre} (${a.deporte || ''} · ${a.etapa || ''})</option>`).join('');
+    }
+    function renderProfeEditor() {
+      const targetId = document.getElementById('profeAtletaSel').value;
+      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
+      document.getElementById('listaProfeEj').innerHTML = items.map((ej, i) => `
+        <div class="ej-card between">
+          <div><span class="pill">${ej.bloque}</span> <b>${ej.nombre}</b> · ${fmt(ej.kg)} kg × ${ej.reps}</div>
+          <button onclick="borrarEjProfe('${targetId}', ${i})">Quitar</button>
+        </div>
+      `).join('');
+    }
+    async function agregarEjercicioProfe() {
+      const targetId = document.getElementById('profeAtletaSel').value;
+      const nombre = document.getElementById('nuevoEjNombre').value.trim();
+      if (!targetId || !nombre) return;
+      rutinasAllProfe.push({
+        atleta_id: targetId,
+        bloque: document.getElementById('nuevoEjBloque').value,
+        nombre,
+        kg: Number(document.getElementById('nuevoEjKg').value || 0),
+        reps: Number(document.getElementById('nuevoEjReps').value || 6),
+        barra: 20, micro: false
+      });
+      document.getElementById('nuevoEjNombre').value = '';
+      await sincronizarRutinaProfe(targetId);
+    }
+    async function borrarEjProfe(targetId, idxLocal) {
+      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
+      const targetItem = items[idxLocal];
+      const realIdx = rutinasAllProfe.indexOf(targetItem);
+      if (realIdx > -1) rutinasAllProfe.splice(realIdx, 1);
+      await sincronizarRutinaProfe(targetId);
+    }
+    async function sincronizarRutinaProfe(targetId) {
+      renderProfeEditor();
+      const items = rutinasAllProfe.filter(r => String(r.atleta_id) === String(targetId));
+      try {
+        setSyncPill('Guardando...');
+        await apiPost({ action: 'saveRoutine', pin: pinActual, targetId, rutinas: items });
+        setSyncPill('Sheets OK');
+      } catch { setSyncPill('Offline'); }
     }
 
     function drawRing() {
       const circ = 264;
-      const offset = circ * (1 - leftTimer / Math.max(1, totalTimer));
-      document.getElementById('ringProgress').style.strokeDashoffset = offset;
+      document.getElementById('ringProgress').style.strokeDashoffset = circ * (1 - leftTimer / Math.max(1, totalTimer));
       const m = String(Math.floor(leftTimer / 60)).padStart(2, '0');
       const s = String(leftTimer % 60).padStart(2, '0');
       document.getElementById('timerText').textContent = `${m}:${s}`;
     }
-    function setTimer(sec) { clearInterval(intervalTimer); intervalTimer = null; totalTimer = sec; leftTimer = sec; drawRing(); }
+    function setTimer(sec) { clearInterval(intervalTimer); intervalTimer = null; totalTimer = leftTimer = sec; drawRing(); }
     function resetTimer() { setTimer(totalTimer); }
     function toggleTimer() {
       if (intervalTimer) { clearInterval(intervalTimer); intervalTimer = null; return; }
@@ -358,10 +377,9 @@
       intervalTimer = setInterval(() => {
         leftTimer = Math.max(0, start - Math.floor((Date.now() - t0) / 1000));
         drawRing();
-        if (leftTimer === 0) { clearInterval(intervalTimer); intervalTimer = null; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+        if (!leftTimer) { clearInterval(intervalTimer); intervalTimer = null; }
       }, 250);
     }
-
     drawRing();
   </script>
 </body>
